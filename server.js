@@ -648,6 +648,7 @@ async function startBotWithRetry(retries = 6, delayMs = 10000) {
     if (!bot) return;
     for (let attempt = 1; attempt <= retries; attempt++) {
         try {
+            await bot.telegram.deleteWebhook({ drop_pending_updates: true }).catch(() => {});
             await bot.launch({ dropPendingUpdates: true });
             console.log('🤖 Telegram bot ishga tushdi!');
             return;
