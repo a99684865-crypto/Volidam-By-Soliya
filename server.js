@@ -8,7 +8,7 @@ const path = require('path');
 const fs = require('fs');
 const mongoose = require('mongoose');
 
-const BOT_TOKEN = (process.env.BOT_TOKEN || '9184922987:AAF1idEHNw_HqwS23uozVB1Ju2uFDmywKxU').trim();
+const BOT_TOKEN = (process.env.BOT_TOKEN || '9249664241:AAE6UV6fpEA6t8cQtiEW2ysvY0CNYwLL3Mk').trim();
 const SECRET_PASS = (process.env.SECRET_PASS || 'volidam777').trim();
 const ADMIN_PASS = (process.env.ADMIN_PASS || 'adminvolidam').trim();
 const GOOGLE_VERIFICATION = (process.env.GOOGLE_VERIFICATION || '').trim();
@@ -35,6 +35,8 @@ app.use(express.static(__dirname, { index: false }));
 let dbConnected = false;
 let botRunning = false;
 let botStarting = false;
+let retryTimer = null;
+let shuttingDown = false;
 const memoryProducts = [];
 const memoryOrders = [];
 const admins = new Set();
@@ -648,25 +650,47 @@ async function connectDatabase() {
     }
 }
 
+function scheduleBotRetry(delayMs) {
+    if (shuttingDown || retryTimer) return;
+    retryTimer = setTimeout(() => {
+        retryTimer = null;
+        launchBotOnce().catch(() => {});
+    }, delayMs);
+}
+
+// 409 xatosi: bir xil token bilan ikkinchi nusxa (boshqa server/kompyuter/eski deploy) ishlayapti.
+// Kod bitta jarayonda faqat bitta polling ishga tushiradi va xato bo'lsa, to'xtatib qayta urinadi.
 async function launchBotOnce() {
-    if (!bot || botRunning || botStarting) return;
+    if (!bot || botRunning || botStarting || shuttingDown) return;
     botStarting = true;
+
     try {
         await bot.telegram.deleteWebhook({ drop_pending_updates: true }).catch(() => {});
-        await bot.launch({ dropPendingUpdates: true });
-        botRunning = true;
-        console.log('🤖 Telegram bot ishga tushdi!');
+
+        // MUHIM: Telegraf v4 da launch() polling davomida tugamaydi, shuning uchun await QILINMAYDI.
+        bot.launch({ dropPendingUpdates: true }, () => {
+            botRunning = true;
+            botStarting = false;
+            console.log('🤖 Telegram bot ishga tushdi!');
+        }).catch(async (err) => {
+            const msg = err?.message || String(err);
+            console.error('Bot xatosi:', msg);
+            botRunning = false;
+            botStarting = false;
+
+            // Eski polling siklini to'liq to'xtatamiz, so'ng qayta uramiz
+            try { bot.stop('retry'); } catch (_) {}
+
+            if (!shuttingDown) {
+                const is409 = msg.includes('409');
+                scheduleBotRetry(is409 ? 20000 : 10000);
+            }
+        });
     } catch (err) {
         botRunning = false;
-        const msg = err?.message || String(err);
-        console.error('Bot xatosi:', msg);
-        if (msg.includes('409')) {
-            setTimeout(() => {
-                launchBotOnce().catch(() => {});
-            }, 15000);
-        }
-    } finally {
         botStarting = false;
+        console.error('Bot ishga tushirishda xato:', err?.message || err);
+        scheduleBotRetry(10000);
     }
 }
 
@@ -677,14 +701,20 @@ async function startServer() {
 }
 
 async function shutdown(signal) {
+    shuttingDown = true;
+    if (retryTimer) clearTimeout(retryTimer);
     try {
-        if (bot && botRunning) await bot.stop(signal);
+        if (bot && botRunning) bot.stop(signal);
     } catch (_) {}
-    process.exit(0);
+    setTimeout(() => process.exit(0), 500);
 }
 
 process.once('SIGINT', () => shutdown('SIGINT'));
 process.once('SIGTERM', () => shutdown('SIGTERM'));
+
+process.on('unhandledRejection', (reason) => {
+    console.error('Unhandled rejection:', reason?.message || reason);
+});
 
 startServer().catch(err => {
     console.error('Server xatosi:', err);
