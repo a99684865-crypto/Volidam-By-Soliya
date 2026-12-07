@@ -22,7 +22,7 @@ app.use(express.urlencoded({ extended: true, limit: '15mb' }));
 
 // Maxfiy fayllarni tashqaridan yopish
 app.use((req, res, next) => {
-    const blocked = /^\/(\.env|\.git|server\.js|package(-lock)?\.json|admins\.json|GITHUB_PUSH_INSTRUCTIONS\.txt|node_modules)/i;
+    const blocked = /^\/(\.env|\.git|server\.js|package(-lock)?\.json|GITHUB_PUSH_INSTRUCTIONS\.txt|node_modules)/i;
     if (blocked.test(req.path)) {
         return res.status(404).send('Not found');
     }
@@ -40,21 +40,6 @@ let shuttingDown = false;
 const memoryProducts = [];
 const memoryOrders = [];
 const admins = new Set();
-
-// Admin chat ID'lar: 1) ADMIN_CHAT_ID env (vergul bilan bir nechta), 2) admins.json fayl, 3) MongoDB
-const ADMINS_FILE = path.join(__dirname, 'admins.json');
-(process.env.ADMIN_CHAT_ID || '')
-    .split(',')
-    .map(s => Number(s.trim()))
-    .filter(n => Number.isFinite(n) && n !== 0)
-    .forEach(n => admins.add(n));
-try {
-    JSON.parse(fs.readFileSync(ADMINS_FILE, 'utf8')).forEach(id => admins.add(Number(id)));
-} catch (_) {}
-
-function saveAdminsToFile() {
-    try { fs.writeFileSync(ADMINS_FILE, JSON.stringify([...admins])); } catch (_) {}
-}
 
 // --- MONGODB MODELLARI ---
 const productSchema = new mongoose.Schema({
@@ -520,11 +505,6 @@ app.post('/api/order', async (req, res) => {
         }
 
         let sentCount = 0;
-        if (!bot) {
-            console.warn('⚠️ Zakaz tushdi, lekin bot o\'chiq (BOT_TOKEN yo\'q).');
-        } else if (admins.size === 0) {
-            console.warn('⚠️ Zakaz tushdi, lekin birorta admin ulanmagan. Botga /start yuboring yoki ADMIN_CHAT_ID o\'rnating.');
-        }
         if (bot) {
             for (const adminId of admins) {
                 try {
@@ -568,8 +548,6 @@ if (BOT_TOKEN) {
     async function registerAdminChat(chatId) {
         if (!chatId) return;
         admins.add(chatId);
-        saveAdminsToFile();
-        console.log(`👤 Admin qo'shildi: ${chatId} (jami: ${admins.size})`);
         if (isDbReady()) {
             await TelegramAdmin.updateOne(
                 { chatId },
@@ -586,16 +564,6 @@ if (BOT_TOKEN) {
             '✅ VOLIDAM by Soliya buyurtmalar boti faollashtirildi!\n\nSaytdan yangi zakaz tushganda darhol shu yerga xabar keladi.',
             adminKeyboard
         );
-    });
-
-    // /id — chat ID ni ko'rsatadi (ADMIN_CHAT_ID env uchun kerak bo'lsa)
-    bot.command('id', (ctx) => ctx.reply(`Sizning chat ID: ${ctx.chat?.id}`));
-
-    // /test — bot zakaz xabarlarini yubora olishini tekshiradi
-    bot.command('test', async (ctx) => {
-        const chatId = ctx.chat?.id;
-        if (!admins.has(chatId)) return ctx.reply("⛔ Avval /start bosing.");
-        return ctx.reply(`✅ Bot ishlayapti. Ulangan adminlar soni: ${admins.size}`);
     });
 
     bot.on('text', async (ctx, next) => {
@@ -643,7 +611,6 @@ if (BOT_TOKEN) {
         const chatId = ctx.chat?.id;
         if (chatId) {
             admins.delete(chatId);
-            saveAdminsToFile();
             if (isDbReady()) {
                 await TelegramAdmin.deleteOne({ chatId }).catch(() => {});
             }
