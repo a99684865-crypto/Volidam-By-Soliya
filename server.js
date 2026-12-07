@@ -120,6 +120,33 @@ function parsePrice(val) {
     return Number(digits) || 0;
 }
 
+function splitTelegramMessage(text, maxLen = 3900) {
+    if (!text || text.length <= maxLen) return [text || ''];
+    const parts = [];
+    let current = '';
+    for (const line of text.split('\n')) {
+        if ((current + '\n' + line).length > maxLen) {
+            if (current) parts.push(current);
+            current = line.length > maxLen ? line.slice(0, maxLen) : line;
+        } else {
+            current = current ? `${current}\n${line}` : line;
+        }
+    }
+    if (current) parts.push(current);
+    return parts;
+}
+
+async function sendLongReply(ctx, text, extra) {
+    const chunks = splitTelegramMessage(text);
+    for (let i = 0; i < chunks.length; i++) {
+        if (i === chunks.length - 1 && extra) {
+            await ctx.reply(chunks[i], extra);
+        } else {
+            await ctx.reply(chunks[i]);
+        }
+    }
+}
+
 function serializeProduct(doc) {
     const obj = doc.toObject ? doc.toObject() : doc;
     return {
@@ -429,10 +456,13 @@ app.post('/api/order', async (req, res) => {
         }
 
         const orderCode = 'VL-' + Date.now().toString().slice(-6);
+        const now = new Date();
+        const dateStr = now.toLocaleString('uz-UZ');
         const totalNum = parsePrice(total);
         const formattedTotal = totalNum ? formatPrice(totalNum) : String(total || "0 so'm");
 
-        let msg = `🚨 YANGI BUYURTMA #${orderCode}\n\n`;
+        let msg = `🚨 YANGI BUYURTMA #${orderCode}\n`;
+        msg += `🕒 Vaqt: ${dateStr}\n\n`;
         msg += `👤 Mijoz: ${cleanName}\n`;
         msg += `📞 Telefon: ${cleanPhone}\n`;
         msg += `📍 Manzil: ${cleanAddress}\n\n`;
@@ -442,7 +472,10 @@ app.post('/api/order', async (req, res) => {
             const title = typeof item === 'string' ? item : (item?.name || item?.title || 'Mahsulot');
             const sizeText = item?.size ? ` [${item.size}]` : '';
             const qty = item?.qty ?? item?.quantity ?? 1;
-            const priceText = item?.price || (item?.priceNum ? formatPrice(item.priceNum) : '');
+            const rawPrice = item?.price ?? item?.priceNum;
+            const priceText = rawPrice !== undefined && rawPrice !== null && rawPrice !== ''
+                ? (typeof rawPrice === 'number' || !String(rawPrice).includes("so'm") ? formatPrice(rawPrice) : String(rawPrice))
+                : '';
             msg += `${index + 1}. ${title}${sizeText}${priceText ? ` — ${priceText}` : ''} (${qty} ta)\n`;
         });
 
@@ -458,7 +491,7 @@ app.post('/api/order', async (req, res) => {
             totalStr: formattedTotal,
             status: 'Yangi',
             message: msg,
-            timestamp: new Date()
+            timestamp: now
         };
 
         if (isDbReady()) {
@@ -467,12 +500,17 @@ app.post('/api/order', async (req, res) => {
             memoryOrders.unshift({ ...orderPayload, id: String(Date.now()) });
         }
 
+        let sentCount = 0;
         if (bot) {
             for (const adminId of admins) {
                 try {
-                    await bot.telegram.sendMessage(adminId, msg);
+                    const chunks = splitTelegramMessage(msg);
+                    for (const part of chunks) {
+                        await bot.telegram.sendMessage(adminId, part);
+                    }
+                    sentCount++;
                 } catch (error) {
-                    console.error('Telegramga yuborishda xato:', error?.message || error);
+                    console.error(`Telegramga (${adminId}) yuborishda xato:`, error?.message || error);
                 }
             }
         }
@@ -480,6 +518,7 @@ app.post('/api/order', async (req, res) => {
         return res.json({
             success: true,
             orderCode,
+            notifiedAdmins: sentCount,
             message: `Buyurtma #${orderCode} qabul qilindi!`
         });
     } catch (error) {
@@ -502,65 +541,77 @@ if (BOT_TOKEN) {
         ['🚪 Chiqish']
     ]).resize();
 
-    bot.start((ctx) => {
-        if (admins.has(ctx.chat.id)) {
-            return ctx.reply('✅ Siz admin sifatida ulangansiz.', adminKeyboard);
+    async function registerAdminChat(chatId) {
+        if (!chatId) return;
+        admins.add(chatId);
+        if (isDbReady()) {
+            await TelegramAdmin.updateOne(
+                { chatId },
+                { chatId },
+                { upsert: true }
+            ).catch(() => {});
         }
-        return ctx.reply('🔒 Yopiq tizim! Maxfiy parolni yuboring:');
+    }
+
+    bot.start(async (ctx) => {
+        const chatId = ctx.chat?.id;
+        await registerAdminChat(chatId);
+        return ctx.reply(
+            '✅ VOLIDAM by Soliya buyurtmalar boti faollashtirildi!\n\nSaytdan yangi zakaz tushganda darhol shu yerga xabar keladi.',
+            adminKeyboard
+        );
     });
 
     bot.on('text', async (ctx, next) => {
         const text = (ctx.message?.text || '').trim();
-        if (text === SECRET_PASS) {
-            admins.add(ctx.chat.id);
-            if (isDbReady()) {
-                await TelegramAdmin.updateOne(
-                    { chatId: ctx.chat.id },
-                    { chatId: ctx.chat.id },
-                    { upsert: true }
-                ).catch(() => {});
-            }
+        const chatId = ctx.chat?.id;
+
+        if (chatId && (text === SECRET_PASS || text === ADMIN_PASS)) {
+            await registerAdminChat(chatId);
             try { await ctx.deleteMessage(); } catch (_) {}
-            return ctx.reply('✅ Muvaffaqiyatli ulandingiz!', adminKeyboard);
+            return ctx.reply('✅ Admin sifatida ulandingiz! Yangi zakazlar shu yerga yuboriladi.', adminKeyboard);
         }
         return next();
     });
 
     bot.hears('📦 Oxirgi zakazlar', async (ctx) => {
-        if (!admins.has(ctx.chat.id)) return ctx.reply("⛔ Ruxsat yo'q!");
+        if (!admins.has(ctx.chat.id)) return ctx.reply("⛔ Botni faollashtirish uchun /start bosing.");
         try {
             const list = isDbReady()
-                ? await Order.find().sort({ timestamp: -1 }).limit(10)
+                ? await Order.find().sort({ timestamp: -1 }).limit(10).lean()
                 : memoryOrders.slice(0, 10);
 
-            if (!list.length) return ctx.reply("📭 Hozircha zakazlar yo'q.");
+            if (!list.length) return ctx.reply("📭 Hozircha zakazlar yo'q.", adminKeyboard);
             const message = list.map(o => o.message).reverse().join('\n\n-------------------\n\n');
-            return ctx.reply(`📋 Oxirgi zakazlar:\n\n${message}`);
+            return sendLongReply(ctx, `📋 Oxirgi zakazlar:\n\n${message}`, adminKeyboard);
         } catch (err) {
-            return ctx.reply('❌ Xatolik yuz berdi.');
+            return ctx.reply('❌ Xatolik yuz berdi.', adminKeyboard);
         }
     });
 
     bot.hears('🗑 Tozalash', async (ctx) => {
-        if (!admins.has(ctx.chat.id)) return ctx.reply("⛔ Ruxsat yo'q!");
+        if (!admins.has(ctx.chat.id)) return ctx.reply("⛔ Botni faollashtirish uchun /start bosing.");
         try {
             if (isDbReady()) {
                 await Order.deleteMany({});
             } else {
                 memoryOrders.length = 0;
             }
-            return ctx.reply('🗑 Zakazlar tarixi tozalandi!');
+            return ctx.reply('🗑 Zakazlar tarixi tozalandi!', adminKeyboard);
         } catch (err) {
-            return ctx.reply('❌ Xatolik!');
+            return ctx.reply('❌ Xatolik!', adminKeyboard);
         }
     });
 
     bot.hears('🚪 Chiqish', async (ctx) => {
-        admins.delete(ctx.chat.id);
-        if (isDbReady()) {
-            await TelegramAdmin.deleteOne({ chatId: ctx.chat.id }).catch(() => {});
+        const chatId = ctx.chat?.id;
+        if (chatId) {
+            admins.delete(chatId);
+            if (isDbReady()) {
+                await TelegramAdmin.deleteOne({ chatId }).catch(() => {});
+            }
         }
-        return ctx.reply('🔒 Admin rejimidan chiqdingiz.', Markup.removeKeyboard());
+        return ctx.reply('🔒 Bildirishnomalar to‘xtatildi. Qayta ulanish uchun /start bosing.', Markup.removeKeyboard());
     });
 }
 
