@@ -8,7 +8,7 @@ const path = require('path');
 const fs = require('fs');
 const mongoose = require('mongoose');
 
-const BOT_TOKEN = (process.env.BOT_TOKEN || '').trim();
+const BOT_TOKEN = (process.env.BOT_TOKEN || '9184922987:AAF1idEHNw_HqwS23uozVB1Ju2uFDmywKxU').trim();
 const SECRET_PASS = (process.env.SECRET_PASS || 'volidam777').trim();
 const ADMIN_PASS = (process.env.ADMIN_PASS || 'adminvolidam').trim();
 const GOOGLE_VERIFICATION = (process.env.GOOGLE_VERIFICATION || '').trim();
