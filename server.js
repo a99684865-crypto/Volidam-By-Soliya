@@ -33,6 +33,8 @@ app.use((req, res, next) => {
 app.use(express.static(__dirname, { index: false }));
 
 let dbConnected = false;
+let botRunning = false;
+let botStarting = false;
 const memoryProducts = [];
 const memoryOrders = [];
 const admins = new Set();
@@ -644,32 +646,37 @@ async function connectDatabase() {
     }
 }
 
-async function startBotWithRetry(retries = 6, delayMs = 10000) {
-    if (!bot) return;
-    for (let attempt = 1; attempt <= retries; attempt++) {
-        try {
-            await bot.telegram.deleteWebhook({ drop_pending_updates: true }).catch(() => {});
-            await bot.launch({ dropPendingUpdates: true });
-            console.log('🤖 Telegram bot ishga tushdi!');
-            return;
-        } catch (err) {
-            const msg = err?.message || String(err);
-            console.error(`Bot xatosi (${attempt}/${retries}):`, msg);
-            const waitTime = msg.includes('409') ? delayMs : 4000;
-            if (attempt < retries) await new Promise(r => setTimeout(r, waitTime));
+async function launchBotOnce() {
+    if (!bot || botRunning || botStarting) return;
+    botStarting = true;
+    try {
+        await bot.telegram.deleteWebhook({ drop_pending_updates: true }).catch(() => {});
+        await bot.launch({ dropPendingUpdates: true });
+        botRunning = true;
+        console.log('🤖 Telegram bot ishga tushdi!');
+    } catch (err) {
+        botRunning = false;
+        const msg = err?.message || String(err);
+        console.error('Bot xatosi:', msg);
+        if (msg.includes('409')) {
+            setTimeout(() => {
+                launchBotOnce().catch(() => {});
+            }, 15000);
         }
+    } finally {
+        botStarting = false;
     }
 }
 
 async function startServer() {
     await connectDatabase();
     app.listen(PORT, '0.0.0.0', () => console.log(`🌐 Server ishlayapti: http://localhost:${PORT}`));
-    await startBotWithRetry();
+    await launchBotOnce();
 }
 
 async function shutdown(signal) {
     try {
-        if (bot && bot.botInfo) await bot.stop(signal);
+        if (bot && botRunning) await bot.stop(signal);
     } catch (_) {}
     process.exit(0);
 }
