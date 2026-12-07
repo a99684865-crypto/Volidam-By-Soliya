@@ -8,7 +8,7 @@ const path = require('path');
 const fs = require('fs');
 const mongoose = require('mongoose');
 
-const BOT_TOKEN = (process.env.BOT_TOKEN || '9184922987:AAF1idEHNw_HqwS23uozVB1Ju2uFDmywKxU').trim();
+const BOT_TOKEN = (process.env.BOT_TOKEN || '').trim();
 const SECRET_PASS = (process.env.SECRET_PASS || 'volidam777').trim();
 const ADMIN_PASS = (process.env.ADMIN_PASS || 'adminvolidam').trim();
 const GOOGLE_VERIFICATION = (process.env.GOOGLE_VERIFICATION || '').trim();
@@ -615,6 +615,8 @@ if (BOT_TOKEN) {
         }
         return ctx.reply('🔒 Bildirishnomalar to‘xtatildi. Qayta ulanish uchun /start bosing.', Markup.removeKeyboard());
     });
+} else {
+    console.warn('⚠️ BOT_TOKEN kiritilmagan. Telegram bot ishga tushmaydi.');
 }
 
 // --- BAZAGA ULANISH VA ISHGA TUSHIRISH ---
