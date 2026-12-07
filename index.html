@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VOLIDAM by Soliya — Premium Boutique | Volidam Ayollar Kiyimlari</title>
+    <meta name="description" content="Volidam (VOLIDAM by Soliya) — Toshkentdagi premium ayollar kiyimlari onlayn butigi. Dvoyka kostyumlar, abayalar, kardiganlar, komplektlar va aksessuarlar.">
+    <meta name="keywords" content="volidam, VOLIDAM by Soliya, volidam kiyimlar, ayollar kiyimlari, dvoyka kostyum, abaya, kardigan, toshkent butik">
+    <meta property="og:title" content="VOLIDAM by Soliya — Premium Boutique">
+    <meta property="og:description" content="Volidam brendining eksklyuziv ayollar kiyimlari to'plami. Nafislik va qulaylik bir joyda.">
+    <meta property="og:type" content="website">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="VOLIDAM by Soliya">
+    <link rel="canonical" href="https://volidam-by-soliya-2.onrender.com/">
+    <meta property="og:url" content="https://volidam-by-soliya-2.onrender.com/">
+    <meta property="og:locale" content="uz_UZ">
+    <meta property="og:site_name" content="VOLIDAM by Soliya">
+    <!-- SEO_HEAD_INJECT -->
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ClothingStore",
+      "name": "VOLIDAM by Soliya",
+      "alternateName": ["Volidam", "Volidam Boutique", "VOLIDAM Ayollar Kiyimlari"],
+      "url": "https://volidam-by-soliya-2.onrender.com/",
+      "description": "Volidam (VOLIDAM by Soliya) — Toshkentdagi premium ayollar kiyimlari onlayn butigi.",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Tinchlik, Jahon School to'g'risida",
+        "addressLocality": "Toshkent",
+        "addressCountry": "UZ"
+      },
+      "sameAs": [
+        "https://t.me/azibek017"
+      ]
+    }
+    </script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        gold: {
+                            50: '#fbf7ed',
+                            100: '#f5edd6',
+                            200: '#ead9ab',
+                            400: '#e0be53',
+                            500: '#d4af37',
+                            600: '#b89728',
+                            700: '#94771e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #f1f1f1; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #d4af37; border-radius: 3px; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes popIn { 0% { opacity: 0; transform: scale(0.92) translateY(18px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
+        @keyframes slideInRight { from { transform: translateX(100%); opacity: 0.7; } to { transform: translateX(0); opacity: 1; } }
+        @keyframes cardUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes floatSlow { 0%, 100% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-10px) rotate(1.5deg); } }
+        @keyframes goldGlow { 0%, 100% { box-shadow: 0 0 15px rgba(212, 175, 55, 0.45); } 50% { box-shadow: 0 0 34px rgba(212, 175, 55, 0.9); } }
+        @keyframes shimmer { 0% { transform: translateX(-130%) skewX(-20deg); } 100% { transform: translateX(230%) skewX(-20deg); } }
+        @keyframes heroZoom { 0% { transform: scale(1); } 50% { transform: scale(1.07); } 100% { transform: scale(1); } }
+        @keyframes heartPop { 0% { transform: scale(1); } 35% { transform: scale(1.55); } 70% { transform: scale(0.9); } 100% { transform: scale(1); } }
+        @keyframes badgeBump { 0% { transform: scale(1); } 50% { transform: scale(1.55); } 100% { transform: scale(1); } }
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
+
+        .anim-fade { animation: fadeIn 0.25s ease both; }
+        .anim-pop { animation: popIn 0.34s cubic-bezier(0.16, 1, 0.3, 1) both; }
+        .anim-drawer { animation: slideInRight 0.36s cubic-bezier(0.16, 1, 0.3, 1) both; }
+        .anim-card { animation: cardUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) both; }
+        .anim-float { animation: floatSlow 3.8s ease-in-out infinite; }
+        .anim-glow { animation: goldGlow 3s ease-in-out infinite; }
+        .anim-hero-bg { animation: heroZoom 18s ease-in-out infinite; }
+        .heart-pop { animation: heartPop 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
+        .badge-bump { animation: badgeBump 0.38s cubic-bezier(0.16, 1, 0.3, 1); }
+        .anim-shake { animation: shake 0.4s ease; }
+
+        .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        .btn-shimmer { position: relative; overflow: hidden; }
+        .btn-shimmer::after { content: ''; position: absolute; top: 0; left: 0; width: 45%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.48), transparent); transform: translateX(-130%) skewX(-20deg); }
+        .btn-shimmer:hover::after { animation: shimmer 0.85s ease; }
+
+        .product-card { transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.35s ease; will-change: transform; }
+        .product-card:hover { border-color: rgba(212, 175, 55, 0.6); box-shadow: 0 22px 35px -12px rgba(212, 175, 55, 0.25); }
+
+        .nav-link-fancy { position: relative; }
+        .nav-link-fancy::after { content: ''; position: absolute; left: 0; bottom: -2px; width: 0%; height: 2px; background: linear-gradient(90deg, #d4af37, #e0be53); transition: width 0.3s ease; }
+        .nav-link-fancy:hover::after { width: 100%; }
+
+        button, a { -webkit-tap-highlight-color: transparent; }
+        button:not(:disabled):active { transform: scale(0.95); }
+        button { transition: transform 0.14s ease, background-color 0.25s ease, color 0.25s ease, opacity 0.25s ease, box-shadow 0.25s ease; }
+    </style>
+</head>
+<body class="bg-[#faf9f6] text-gray-900 font-sans antialiased selection:bg-gold-500 selection:text-white">
+
+    <!-- Scroll Progress Bar -->
+    <div id="scroll-progress" class="fixed top-0 left-0 h-[3px] bg-gradient-to-r from-gold-400 via-gold-500 to-amber-600 z-50 w-0 transition-[width] duration-75"></div>
+
+    <!-- Navigation Bar -->
+    <header id="main-header" class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-sm transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="#home" class="flex items-center space-x-3 group">
+                <div class="w-12 h-12 rounded-full overflow-hidden border-2 border-gold-500 shadow-md group-hover:scale-110 transition duration-300 bg-gold-100 flex items-center justify-center font-serif font-bold text-gold-700 text-xl anim-glow">V</div>
+                <div>
+                    <span class="font-serif text-xl sm:text-2xl font-bold tracking-wider text-gray-900 block leading-none group-hover:text-gold-600 transition">VOLIDAM</span>
+                    <span class="text-[10px] sm:text-xs tracking-[0.25em] text-gold-600 font-semibold uppercase">by Soliya</span>
+                </div>
+            </a>
+
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium tracking-wide">
+                <a href="#home" class="nav-link-fancy py-1 hover:text-gold-600 transition">Bosh sahifa</a>
+                <a href="#catalog" class="nav-link-fancy py-1 hover:text-gold-600 transition">Katalog</a>
+                <a href="#about" class="nav-link-fancy py-1 hover:text-gold-600 transition">Brend haqida</a>
+                <a href="#contact" class="nav-link-fancy py-1 hover:text-gold-600 transition">Aloqa</a>
+            </nav>
+
+            <div class="flex items-center space-x-2.5 sm:space-x-3">
+                <button onclick="openAuthModal()" id="auth-nav-btn" class="bg-gold-50 hover:bg-gold-500 hover:text-white text-gray-900 border border-gold-200 px-3.5 py-2 rounded-full transition duration-300 text-xs font-semibold flex items-center gap-2 shadow-sm">
+                    <i class="fa-regular fa-user"></i>
+                    <span id="auth-nav-label" class="hidden sm:inline">Profil / Kirish</span>
+                </button>
+                <button onclick="toggleWishlistModal()" class="relative bg-gray-100 hover:bg-gold-500 hover:text-white p-2.5 rounded-full transition duration-300 w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center shadow-sm" title="Sevimlilar">
+                    <i class="fa-regular fa-heart text-base sm:text-lg"></i>
+                    <span id="wishlist-badge" class="absolute -top-1 -right-1 bg-gold-600 text-white text-[10px] w-5 h-5 rounded-full flex items-center justify-center font-bold shadow">0</span>
+                </button>
+                <button onclick="toggleCart()" class="relative bg-gray-100 hover:bg-gold-500 hover:text-white p-2.5 rounded-full transition duration-300 w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center shadow-sm" title="Savatcha">
+                    <i class="fa-solid fa-shopping-bag text-base sm:text-lg"></i>
+                    <span id="cart-badge" class="absolute -top-1 -right-1 bg-gold-600 text-white text-[10px] w-5 h-5 rounded-full flex items-center justify-center font-bold shadow">0</span>
+                </button>
+                <button onclick="openAdminLogin()" class="bg-gray-900 hover:bg-gold-600 text-gold-400 hover:text-white p-2.5 rounded-full transition duration-300 w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center shadow-sm" title="Admin Panel">
+                    <i class="fa-solid fa-sliders text-sm sm:text-base"></i>
+                </button>
+                <button onclick="toggleMobileMenu()" class="md:hidden text-gray-700 hover:text-gold-600 p-2">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b px-4 pt-2 pb-4 space-y-2 anim-fade">
+            <a href="#home" onclick="toggleMobileMenu()" class="block py-2 text-sm font-medium hover:text-gold-600">Bosh sahifa</a>
+            <a href="#catalog" onclick="toggleMobileMenu()" class="block py-2 text-sm font-medium hover:text-gold-600">Katalog</a>
+            <a href="#about" onclick="toggleMobileMenu()" class="block py-2 text-sm font-medium hover:text-gold-600">Brend haqida</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="block py-2 text-sm font-medium hover:text-gold-600">Aloqa</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative bg-gray-900 text-white py-24 sm:py-32 overflow-hidden">
+        <canvas id="sparkle-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-10"></canvas>
+        <div id="hero-bg-img" class="absolute inset-0 opacity-40 bg-cover bg-center anim-hero-bg" style="background-image: url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1600&q=80');"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-gray-950 via-gray-900/85 to-transparent"></div>
+        <div class="hidden lg:block absolute right-14 top-16 w-72 h-72 rounded-full bg-gold-500/20 blur-3xl pointer-events-none anim-float"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20">
+            <div class="max-w-xl anim-card" style="animation-delay: 120ms;">
+                <span class="inline-block text-gold-400 text-xs font-bold tracking-[0.3em] uppercase bg-gold-500/20 px-3.5 py-1.5 rounded-full border border-gold-500/30 anim-float">Volidam Premyera Kolleksiya</span>
+                <h1 class="font-serif text-4xl sm:text-6xl font-bold mt-4 mb-6 leading-tight">Volidam — Nafislik va Qulaylik <span class="text-gold-400">SIZ</span> uchun</h1>
+                <p class="text-gray-300 text-sm sm:text-base mb-8 leading-relaxed">VOLIDAM by Soliya (Volidam) brendining eksklyuziv ayollar kiyimlari to'plami bilan har kuni mukammal va jozibali ko'rining.</p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#catalog" class="btn-shimmer bg-gold-500 hover:bg-gold-600 text-gray-950 font-semibold px-8 py-3.5 rounded-xl shadow-lg transition duration-300 uppercase text-xs tracking-wider active:scale-95">Katalogni ko'rish</a>
+                    <button type="button" onclick="openAuthModal()" class="border border-white/40 hover:border-gold-500 hover:text-gold-400 text-white font-semibold px-8 py-3.5 rounded-xl transition duration-300 uppercase text-xs tracking-wider active:scale-95">Ro'yxatdan o'tish</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Catalog Section -->
+    <main id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6 reveal">
+            <div>
+                <span class="text-gold-600 font-semibold text-xs tracking-[0.25em] uppercase">Volidam Eksklyuziv Assortiment</span>
+                <h2 id="catalog-heading" class="font-serif text-3xl sm:text-4xl font-bold mt-2 text-gray-900">VOLIDAM Mahsulotlar Katalogi</h2>
+                <div class="w-20 h-1 bg-gold-500 mt-4 rounded-full"></div>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+                <div class="relative">
+                    <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
+                        <i class="fa-solid fa-search"></i>
+                    </span>
+                    <input type="search" id="search-input" name="catalog-search-query" autocomplete="off" oninput="onSearchInput(event)" placeholder="Volidam kiyimlarini qidirish..." class="pl-10 pr-4 py-2.5 bg-white border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 w-64 shadow-sm transition">
+                </div>
+                <select id="sort-select" onchange="applyView()" class="py-2.5 px-4 bg-white border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-gold-500 shadow-sm text-gray-700 cursor-pointer">
+                    <option value="default">Saralash: Asosiy</option>
+                    <option value="price-asc">Narx: Arzondan qimmatga</option>
+                    <option value="price-desc">Narx: Qimmatdan arzonga</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8" id="product-grid"></div>
+        <!-- SEO_NOSCRIPT_PRODUCTS -->
+    </main>
+
+    <!-- About Section -->
+    <section id="about" class="bg-white py-20 border-t border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="grid grid-cols-2 gap-4">
+                    <img id="about-img-1" src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80" alt="Volidam ayollar kiyimi" class="rounded-2xl shadow-lg object-cover h-72 w-full hover:scale-105 transition duration-500 anim-float">
+                    <img id="about-img-2" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&q=80" alt="VOLIDAM by Soliya kolleksiyasi" class="rounded-2xl shadow-lg object-cover h-72 w-full mt-8 hover:scale-105 transition duration-500">
+                </div>
+                <div>
+                    <span class="text-gold-600 font-semibold text-xs tracking-[0.25em] uppercase">Biz Haqimizda</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2 mb-6 text-gray-900">VOLIDAM by Soliya (Volidam)</h2>
+                    <p class="text-gray-600 text-sm sm:text-base leading-relaxed mb-4">
+                        Volidam brendimiz har bir ayolning o'ziga xos go'zalligi va nafosatini ta'kidlash uchun yaratilgan. Yuqori sifatli materiallar, mukammal bichim va zamonaviy dizayn uyg'unligi — bizning asosiy ustunligimizdir.
+                    </p>
+                    <p class="text-gray-700 text-sm font-medium mb-6 flex items-center gap-2">
+                        <i class="fa-solid fa-location-dot text-gold-600"></i>
+                        <span>Manzil: Toshkent shahri, Tinchlik, Jahon School to'g'risida</span>
+                    </p>
+                    <div class="grid grid-cols-3 gap-6 pt-4 border-t border-gray-100">
+                        <div class="hover:-translate-y-1 transition duration-300">
+                            <span class="block font-serif text-2xl font-bold text-gold-600">100%</span>
+                            <span class="text-xs text-gray-500 uppercase tracking-wider">Sifat kafolati</span>
+                        </div>
+                        <div class="hover:-translate-y-1 transition duration-300">
+                            <span class="block font-serif text-2xl font-bold text-gold-600">VIP</span>
+                            <span class="text-xs text-gray-500 uppercase tracking-wider">Xizmat</span>
+                        </div>
+                        <div class="hover:-translate-y-1 transition duration-300">
+                            <span class="block font-serif text-2xl font-bold text-gold-600">Tez</span>
+                            <span class="text-xs text-gray-500 uppercase tracking-wider">Yetkazish</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="bg-gray-900 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">
+            <span class="text-gold-400 font-semibold text-xs tracking-[0.25em] uppercase">Bog'lanish</span>
+            <h2 class="font-serif text-3xl font-bold mt-2 mb-4">Volidam bilan bog'lanish</h2>
+            <p class="text-gray-400 text-sm max-w-xl mx-auto mb-8">Saytdan o'zingizga yoqqan libosni tanlab buyurtma bering yoki menejerimizga yozing.</p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="https://t.me/azibek017" target="_blank" rel="noopener" class="btn-shimmer bg-gold-500 hover:bg-gold-600 text-gray-950 font-semibold px-7 py-3.5 rounded-xl transition flex items-center space-x-2 text-sm shadow-lg active:scale-95">
+                    <i class="fa-brands fa-telegram text-lg"></i>
+                    <span>Menejer: @azibek017</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-950 text-gray-400 py-8 border-t border-gray-900 text-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center space-x-2">
+                <span class="font-serif text-white font-bold tracking-wider">VOLIDAM by Soliya (Volidam)</span>
+            </div>
+            <p>© 2026 Volidam. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </footer>
+
+    <!-- USER AUTH / PROFILE MODAL -->
+    <div id="auth-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm hidden" onclick="if(event.target===this)closeAuthModal()">
+        <div id="auth-box" class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl relative overflow-y-auto max-h-[90vh] custom-scrollbar anim-pop">
+            <button onclick="closeAuthModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 p-2"><i class="fa-solid fa-xmark text-xl"></i></button>
+
+            <div id="auth-guest-view">
+                <div class="text-center mb-6">
+                    <span class="text-gold-600 font-semibold text-[11px] tracking-[0.25em] uppercase">Shaxsiy Kabinet</span>
+                    <h3 class="font-serif text-2xl font-bold text-gray-900 mt-1">VOLIDAM A'zoligi</h3>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2 bg-gray-100 p-1 rounded-xl mb-6">
+                    <button type="button" id="tab-login" onclick="switchAuthTab('login')" class="py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-white text-gray-900 shadow-sm">Kirish</button>
+                    <button type="button" id="tab-register" onclick="switchAuthTab('register')" class="py-2 rounded-lg text-xs font-bold uppercase tracking-wider text-gray-500 hover:text-gray-900">Ro'yxatdan o'tish</button>
+                </div>
+
+                <form id="login-form" onsubmit="handleUserLogin(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1">Telefon raqam *</label>
+                        <input type="tel" id="login-phone" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-gold-500 text-sm" placeholder="+998 90 123 45 67">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1">Parol *</label>
+                        <input type="password" id="login-password" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-gold-500 text-sm" placeholder="Parolingizni kiriting">
+                    </div>
+                    <button type="submit" class="btn-shimmer w-full bg-gray-900 hover:bg-gold-600 text-white font-bold py-3.5 rounded-xl transition text-xs uppercase tracking-wider shadow-md">Kabinetga kirish</button>
+                </form>
+
+                <form id="register-form" onsubmit="handleUserRegister(event)" class="space-y-4 hidden">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1">Ism va Familiya *</label>
+                        <input type="text" id="reg-name" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-gold-500 text-sm" placeholder="Malika Rahimova">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1">Telefon raqam *</label>
+                        <input type="tel" id="reg-phone" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-gold-500 text-sm" placeholder="+998 90 123 45 67">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1">Yetkazish manzili</label>
+                        <input type="text" id="reg-address" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-gold-500 text-sm" placeholder="Toshkent sh., Chilonzor...">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1">Parol yarating *</label>
+                        <input type="password" id="reg-password" required minlength="4" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-gold-500 text-sm" placeholder="Kamida 4 belgi">
+                    </div>
+                    <button type="submit" class="btn-shimmer w-full bg-gold-500 hover:bg-gold-600 text-gray-950 font-bold py-3.5 rounded-xl transition text-xs uppercase tracking-wider shadow-md">Ro'yxatdan o'tish</button>
+                </form>
+            </div>
+
+            <div id="auth-profile-view" class="hidden">
+                <div class="flex items-center gap-4 pb-4 border-b mb-5">
+                    <div id="profile-avatar" class="w-14 h-14 rounded-full bg-gold-500 text-gray-950 font-serif font-bold text-2xl flex items-center justify-center shadow anim-glow">V</div>
+                    <div class="flex-1 min-w-0">
+                        <h3 id="profile-name" class="font-serif text-xl font-bold text-gray-900 truncate">Foydalanuvchi</h3>
+                        <p id="profile-phone" class="text-xs text-gray-500">+998...</p>
+                        <p id="profile-address" class="text-xs text-gray-400 truncate mt-0.5"></p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 mb-5">
+                    <button onclick="closeAuthModal(); toggleWishlistModal();" class="bg-gold-50/70 hover:bg-gold-100 border border-gold-200 rounded-xl p-3 text-left transition">
+                        <span class="block text-[10px] uppercase tracking-wider text-gray-500 font-semibold">Sevimlilar</span>
+                        <span id="profile-wishlist-count" class="font-serif text-xl font-bold text-gold-700">0 ta</span>
+                    </button>
+                    <div class="bg-gray-50 border border-gray-200 rounded-xl p-3">
+                        <span class="block text-[10px] uppercase tracking-wider text-gray-500 font-semibold">Buyurtmalar</span>
+                        <span id="profile-orders-count" class="font-serif text-xl font-bold text-gray-900">0 ta</span>
+                    </div>
+                </div>
+
+                <div class="mb-5">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-gray-700 mb-2.5">Mening buyurtmalarim</h4>
+                    <div id="profile-orders-list" class="space-y-2.5 max-h-44 overflow-y-auto pr-1 custom-scrollbar text-xs"></div>
+                </div>
+
+                <button onclick="handleUserLogout()" class="w-full bg-gray-100 hover:bg-red-50 hover:text-red-600 text-gray-700 font-semibold py-2.5 rounded-xl text-xs uppercase tracking-wider transition">
+                    <i class="fa-solid fa-right-from-bracket mr-1.5"></i> Akkauntdan chiqish
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADMIN LOGIN MODAL -->
+    <div id="admin-login-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm hidden">
+        <div id="admin-login-box" class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl relative text-center anim-pop">
+            <h3 class="font-serif text-xl font-bold text-gray-900 mb-2">🔒 Admin Panel</h3>
+            <p class="text-xs text-gray-500 mb-4">Kirish uchun maxfiy parolni kiriting:</p>
+            <input type="password" id="admin-pass-input" autocomplete="new-password" onkeydown="if(event.key==='Enter')verifyAdminPass()" placeholder="Parol" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:border-gold-500 text-sm mb-4 text-center">
+            <div class="flex gap-2">
+                <button onclick="closeAdminLogin()" class="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold py-2.5 rounded-xl text-xs uppercase">Bekor qilish</button>
+                <button onclick="verifyAdminPass()" class="flex-1 bg-gold-500 hover:bg-gold-600 text-gray-950 font-bold py-2.5 rounded-xl text-xs uppercase">Kirish</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADMIN PANEL DASHBOARD -->
+    <div id="admin-dashboard-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm hidden">
+        <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl relative overflow-y-auto max-h-[90vh] custom-scrollbar anim-pop">
+            <div class="flex justify-between items-center mb-5 pb-3 border-b">
+                <h3 class="font-serif text-xl font-bold text-gray-900">🛠 Saytni Boshqarish</h3>
+                <button onclick="closeAdminDashboard()" class="text-gray-400 hover:text-gray-600 text-xl"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 bg-gray-100 p-1 rounded-xl mb-5">
+                <button type="button" id="admin-tab-products" onclick="switchAdminTab('products')" class="py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-white text-gray-900 shadow-sm">Mahsulotlar</button>
+                <button type="button" id="admin-tab-orders" onclick="switchAdminTab('orders')" class="py-2 rounded-lg text-xs font-bold uppercase tracking-wider text-gray-500 hover:text-gray-900">Buyurtmalar (<span id="admin-orders-badge">0</span>)</button>
+            </div>
+
+            <div id="admin-products-panel">
+                <div class="bg-gold-50/60 p-4 rounded-xl border border-gold-100 mb-6">
+                    <h4 class="font-bold text-sm text-gray-900 mb-3">➕ Yangi kiyim qo'shish</h4>
+                    <form id="add-product-form" onsubmit="addNewProduct(event)" class="space-y-3">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <input type="text" id="new-p-name" placeholder="Kiyim nomi" required class="px-3 py-2 rounded-lg border text-sm focus:outline-none focus:border-gold-500">
+                            <input type="text" id="new-p-price" placeholder="Narxi (Masalan: 450.000 so'm)" required class="px-3 py-2 rounded-lg border text-sm focus:outline-none focus:border-gold-500">
+                        </div>
+                        <div><input type="text" id="new-p-img" placeholder="Rasm URL (bo'sh qoldirilsa avtomatik chiroyli rasm qo'yiladi)" class="w-full px-3 py-2 rounded-lg border text-sm focus:outline-none focus:border-gold-500"></div>
+                        <div><textarea id="new-p-desc" placeholder="Tavsif..." rows="2" required class="w-full px-3 py-2 rounded-lg border text-sm focus:outline-none focus:border-gold-500 resize-none"></textarea></div>
+                        <button type="submit" class="btn-shimmer w-full bg-gold-500 hover:bg-gold-600 text-gray-950 font-bold py-2.5 rounded-lg text-xs uppercase">Qo'shish</button>
+                    </form>
+                </div>
+                <div>
+                    <h4 class="font-bold text-sm text-gray-900 mb-3">📦 Kiyimlar ro'yxati</h4>
+                    <div id="admin-products-list" class="space-y-2 max-h-60 overflow-y-auto pr-2 custom-scrollbar"></div>
+                </div>
+            </div>
+
+            <div id="admin-orders-panel" class="hidden">
+                <div id="admin-orders-list" class="space-y-3 max-h-80 overflow-y-auto pr-1 custom-scrollbar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div id="product-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm hidden" onclick="if(event.target===this)closeProductModal()">
+        <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl relative overflow-hidden anim-pop">
+            <button onclick="closeProductModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 z-10 p-2 bg-white/80 rounded-full w-9 h-9 flex items-center justify-center shadow"><i class="fa-solid fa-xmark text-xl"></i></button>
+            <div id="modal-content" class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center"></div>
+        </div>
+    </div>
+
+    <!-- Wishlist Drawer -->
+    <div id="wishlist-modal" class="fixed inset-0 z-50 overflow-hidden hidden">
+        <div class="absolute inset-0 bg-black/50 backdrop-blur-sm anim-fade" onclick="toggleWishlistModal()"></div>
+        <div class="absolute inset-y-0 right-0 max-w-full flex pl-10">
+            <div class="w-screen max-w-md bg-white shadow-2xl flex flex-col anim-drawer">
+                <div class="p-6 bg-gray-50 border-b flex items-center justify-between">
+                    <h3 class="font-serif text-xl font-bold text-gray-900 flex items-center gap-2"><i class="fa-solid fa-heart text-gold-600"></i> Sevimlilar</h3>
+                    <button onclick="toggleWishlistModal()" class="text-gray-400 hover:text-gray-600 p-2"><i class="fa-solid fa-xmark text-xl"></i></button>
+                </div>
+                <div id="wishlist-items-container" class="flex-1 overflow-y-auto p-6 space-y-4 custom-scrollbar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Drawer -->
+    <div id="cart-modal" class="fixed inset-0 z-50 overflow-hidden hidden">
+        <div class="absolute inset-0 bg-black/50 backdrop-blur-sm anim-fade" onclick="toggleCart()"></div>
+        <div class="absolute inset-y-0 right-0 max-w-full flex pl-10">
+            <div class="w-screen max-w-md bg-white shadow-2xl flex flex-col anim-drawer">
+                <div class="p-6 bg-gray-50 border-b flex items-center justify-between">
+                    <h3 class="font-serif text-xl font-bold text-gray-900 flex items-center gap-2"><i class="fa-solid fa-shopping-bag text-gold-600"></i> Savatcha</h3>
+                    <button onclick="toggleCart()" class="text-gray-400 hover:text-gray-600 p-2"><i class="fa-solid fa-xmark text-xl"></i></button>
+                </div>
+                <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4 custom-scrollbar"></div>
+                <div class="p-6 bg-gray-50 border-t space-y-4">
+                    <div class="flex justify-between items-center text-sm font-bold text-gray-900">
+                        <span>Jami:</span>
+                        <span id="cart-total-price" class="font-serif text-lg text-gold-700">0 so'm</span>
+                    </div>
+                    <button type="button" onclick="openCheckoutModal()" class="btn-shimmer w-full bg-gold-500 hover:bg-gold-600 text-gray-950 font-bold py-3.5 rounded-xl transition text-xs uppercase tracking-wider shadow-md">Buyurtma berish</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkout-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm hidden" onclick="if(event.target===this)closeCheckoutModal()">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl relative anim-pop">
+            <button onclick="closeCheckoutModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 p-2"><i class="fa-solid fa-xmark text-xl"></i></button>
+            <h3 class="font-serif text-2xl font-bold text-gray-900 mb-1">Buyurtmani Rasmiylashtirish</h3>
+            <p class="text-xs text-gray-500 mb-5">Volidam menejerlari buyurtmangizni tez fursatda tasdiqlaydi.</p>
+            <form id="checkout-form" onsubmit="submitOrder(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1">Ismingiz *</label>
+                    <input type="text" id="order-name" required class="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:border-gold-500 text-sm" placeholder="Ism familiyangiz">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1">Telefon raqam *</label>
+                    <input type="tel" id="order-phone" required class="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:border-gold-500 text-sm" placeholder="+998 90 123 45 67">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1">Yetkazish manzili *</label>
+                    <input type="text" id="order-address" required class="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:border-gold-500 text-sm" placeholder="Shahar, tuman, ko'cha">
+                </div>
+                <div class="flex justify-between items-center py-2 border-t text-sm font-bold">
+                    <span>To'lov summasi:</span>
+                    <span id="checkout-total-price" class="font-serif text-lg text-gold-700">0 so'm</span>
+                </div>
+                <button type="submit" id="checkout-submit-btn" class="btn-shimmer w-full bg-gray-900 hover:bg-gold-600 text-white font-bold py-3.5 rounded-xl transition text-xs uppercase tracking-wider shadow-md">Buyurtmani tasdiqlash</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const DEFAULT_IMG = 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80';
+        const FALLBACK_PRODUCTS = [
+            { id: '1', name: 'Bordo Dvoyka Kostyum', priceNum: 450000, priceStr: "450.000 so'm", description: "Volidam brendining zamonaviy bordo rangli ayollar dvoykasi.", category: "Kostyumlar", images: [DEFAULT_IMG] },
+            { id: '2', name: 'Qora Naqshinkor Abaya', priceNum: 620000, priceStr: "620.000 so'm", description: "Hashamatli qora abaya — nafis va qulay bichim.", category: "Abayalar", images: ['https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=800&q=80'] },
+            { id: '3', name: 'Xaki rangli Kardigan', priceNum: 450000, priceStr: "450.000 so'm", description: "Zamonaviy va yumshoq kardigan.", category: "Kardiganlar", images: ['https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=800&q=80'] },
+            { id: '4', name: 'Qahva rangli Sharf va Shapka', priceNum: 280000, priceStr: "280.000 so'm", description: "Issiq va nafis aksessuarlar to'plami.", category: "Aksessuarlar", images: ['https://images.unsplash.com/photo-1520903920243-00d872a2d1c9?auto=format&fit=crop&w=800&q=80'] }
+        ];
+
+        let products = [];
+        let cart = JSON.parse(localStorage.getItem('volidam_cart') || '[]');
+        let wishlist = JSON.parse(localStorage.getItem('volidam_wishlist') || '[]');
+        let userOrders = JSON.parse(localStorage.getItem('volidam_user_orders') || '[]');
+        let users = JSON.parse(localStorage.getItem('volidam_users') || '[]');
+        let currentUser = JSON.parse(localStorage.getItem('volidam_current_user') || 'null');
+        let adminPassword = sessionStorage.getItem('volidam_admin_pass') || '';
+
+        function formatSom(num) {
+            return `${Math.round(Number(num) || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.')} so'm`;
+        }
+
+        function getProductImage(p) {
+            if (Array.isArray(p.images) && p.images.length && p.images[0]) return p.images[0];
+            return DEFAULT_IMG;
+        }
+
+        function saveState() {
+            localStorage.setItem('volidam_cart', JSON.stringify(cart));
+            localStorage.setItem('volidam_wishlist', JSON.stringify(wishlist));
+            localStorage.setItem('volidam_user_orders', JSON.stringify(userOrders));
+            localStorage.setItem('volidam_users', JSON.stringify(users));
+            if (currentUser) {
+                localStorage.setItem('volidam_current_user', JSON.stringify(currentUser));
+            } else {
+                localStorage.removeItem('volidam_current_user');
+            }
+            updateBadges();
+        }
+
+        function updateBadges() {
+            const cartCount = cart.reduce((sum, item) => sum + (Number(item.qty) || 1), 0);
+            const cartBadge = document.getElementById('cart-badge');
+            const wishBadge = document.getElementById('wishlist-badge');
+            if (cartBadge) cartBadge.textContent = cartCount;
+            if (wishBadge) wishBadge.textContent = wishlist.length;
+
+            const authLabel = document.getElementById('auth-nav-label');
+            if (authLabel) {
+                authLabel.textContent = currentUser ? currentUser.name.split(' ')[0] : 'Profil / Kirish';
+            }
+        }
+
+        async function loadProducts() {
+            try {
+                const res = await fetch('/api/products');
+                const data = await res.json();
+                if (data.success && Array.isArray(data.products) && data.products.length) {
+                    products = data.products;
+                } else {
+                    products = FALLBACK_PRODUCTS;
+                }
+            } catch (_) {
+                products = FALLBACK_PRODUCTS;
+            }
+            applyView();
+        }
+
+        function onSearchInput() {
+            applyView();
+        }
+
+        function applyView() {
+            const q = (document.getElementById('search-input')?.value || '').trim().toLowerCase();
+            const sort = document.getElementById('sort-select')?.value || 'default';
+
+            let list = products.filter(p =>
+                !q ||
+                (p.name || '').toLowerCase().includes(q) ||
+                (p.description || '').toLowerCase().includes(q) ||
+                (p.category || '').toLowerCase().includes(q)
+            );
+
+            if (sort === 'price-asc') {
+                list = [...list].sort((a, b) => (a.priceNum || 0) - (b.priceNum || 0));
+            } else if (sort === 'price-desc') {
+                list = [...list].sort((a, b) => (b.priceNum || 0) - (a.priceNum || 0));
+            }
+
+            renderProducts(list);
+        }
+
+        function renderProducts(list) {
+            const grid = document.getElementById('product-grid');
+            if (!grid) return;
+
+            if (!list.length) {
+                grid.innerHTML = `<div class="col-span-full text-center py-12 text-gray-500">Mahsulot topilmadi.</div>`;
+                return;
+            }
+
+            grid.innerHTML = list.map((p, i) => {
+                const isLiked = wishlist.some(item => item.id === p.id);
+                const imgSrc = getProductImage(p);
+                return `
+                    <div class="product-card bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-sm flex flex-col anim-card" style="animation-delay: ${Math.min(i * 45, 300)}ms">
+                        <div class="relative h-72 bg-gray-100 overflow-hidden group cursor-pointer" onclick="openProductModal('${p.id}')">
+                            <img src="${imgSrc}" alt="${p.name} — Volidam" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='${DEFAULT_IMG}'">
+                            <button type="button" onclick="event.stopPropagation(); toggleWishlist('${p.id}', this)" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/90 hover:bg-white shadow flex items-center justify-center ${isLiked ? 'text-red-500' : 'text-gray-600'}">
+                                <i class="${isLiked ? 'fa-solid' : 'fa-regular'} fa-heart"></i>
+                            </button>
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col justify-between">
+                            <div>
+                                <span class="text-[11px] uppercase tracking-wider text-gold-600 font-semibold">${p.category || 'Volidam Kolleksiya'}</span>
+                                <h3 class="font-serif text-lg font-bold text-gray-900 mt-1 cursor-pointer hover:text-gold-600 transition" onclick="openProductModal('${p.id}')">${p.name}</h3>
+                                <p class="text-xs text-gray-500 mt-1.5 line-clamp-2">${p.description || ''}</p>
+                            </div>
+                            <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between gap-2">
+                                <span class="font-serif font-bold text-gray-900 text-base">${p.priceStr || formatSom(p.priceNum)}</span>
+                                <button type="button" onclick="addToCart('${p.id}')" class="btn-shimmer bg-gray-900 hover:bg-gold-600 text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition">Savatga</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openProductModal(id) {
+            const p = products.find(item => item.id === id);
+            if (!p) return;
+            const modal = document.getElementById('product-modal');
+            const box = document.getElementById('modal-content');
+            box.innerHTML = `
+                <div class="rounded-xl overflow-hidden bg-gray-100 h-72">
+                    <img src="${getProductImage(p)}" alt="${p.name}" class="w-full h-full object-cover" onerror="this.src='${DEFAULT_IMG}'">
+                </div>
+                <div class="space-y-4">
+                    <span class="text-xs uppercase tracking-widest text-gold-600 font-semibold">${p.category || 'VOLIDAM by Soliya'}</span>
+                    <h3 class="font-serif text-2xl font-bold text-gray-900">${p.name}</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">${p.description || ''}</p>
+                    <div class="font-serif text-xl font-bold text-gold-700">${p.priceStr || formatSom(p.priceNum)}</div>
+                    <button type="button" onclick="addToCart('${p.id}'); closeProductModal(); toggleCart();" class="btn-shimmer w-full bg-gold-500 hover:bg-gold-600 text-gray-950 font-bold py-3.5 rounded-xl text-xs uppercase tracking-wider shadow">Savatchaga qo'shish</button>
+                </div>
+            `;
+            modal.classList.remove('hidden');
+        }
+
+        function closeProductModal() {
+            document.getElementById('product-modal')?.classList.add('hidden');
+        }
+
+        function toggleWishlist(id, btnEl) {
+            const p = products.find(item => item.id === id);
+            if (!p) return;
+            const idx = wishlist.findIndex(item => item.id === id);
+            if (idx === -1) {
+                wishlist.push({ id: p.id, name: p.name, priceNum: p.priceNum || 0, priceStr: p.priceStr || formatSom(p.priceNum), image: getProductImage(p) });
+            } else {
+                wishlist.splice(idx, 1);
+            }
+            if (btnEl) {
+                btnEl.classList.add('heart-pop');
+                setTimeout(() => btnEl.classList.remove('heart-pop'), 450);
+            }
+            saveState();
+            applyView();
+            renderWishlist();
+        }
+
+        function toggleWishlistModal() {
+            const modal = document.getElementById('wishlist-modal');
+            modal.classList.toggle('hidden');
+            if (!modal.classList.contains('hidden')) renderWishlist();
+        }
+
+        function renderWishlist() {
+            const container = document.getElementById('wishlist-items-container');
+            if (!container) return;
+            if (!wishlist.length) {
+                container.innerHTML = `<p class="text-sm text-gray-500 text-center py-10">Sevimlilar ro'yxati bo'sh.</p>`;
+                return;
+            }
+            container.innerHTML = wishlist.map(item => `
+                <div class="flex items-center gap-3 bg-gray-50 p-3 rounded-xl border">
+                    <img src="${item.image || DEFAULT_IMG}" alt="${item.name}" class="w-16 h-16 rounded-lg object-cover">
+                    <div class="flex-1 min-w-0">
+                        <h4 class="text-sm font-bold text-gray-900 truncate">${item.name}</h4>
+                        <p class="text-xs text-gold-700 font-semibold">${item.priceStr || formatSom(item.priceNum)}</p>
+                        <div class="flex gap-2 mt-2">
+                            <button type="button" onclick="addToCart('${item.id}'); toggleWishlistModal(); toggleCart();" class="text-[11px] bg-gray-900 text-white px-3 py-1 rounded-lg">Savatga</button>
+                            <button type="button" onclick="toggleWishlist('${item.id}')" class="text-[11px] text-red-500 px-2 py-1">O'chirish</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addToCart(id) {
+            const p = products.find(item => item.id === id);
+            if (!p) return;
+            const priceNum = Number(p.priceNum) || 0;
+            const existing = cart.find(item => item.id === p.id);
+            if (existing) {
+                existing.qty = (Number(existing.qty) || 1) + 1;
+            } else {
+                cart.push({
+                    id: p.id,
+                    name: p.name,
+                    priceNum,
+                    priceStr: p.priceStr || formatSom(priceNum),
+                    image: getProductImage(p),
+                    qty: 1
+                });
+            }
+            saveState();
+            renderCart();
+        }
+
+        function changeCartQty(id, delta) {
+            const item = cart.find(c => c.id === id);
+            if (!item) return;
+            item.qty = (Number(item.qty) || 1) + delta;
+            if (item.qty <= 0) {
+                cart = cart.filter(c => c.id !== id);
+            }
+            saveState();
+            renderCart();
+        }
+
+        function toggleCart() {
+            const modal = document.getElementById('cart-modal');
+            modal.classList.toggle('hidden');
+            if (!modal.classList.contains('hidden')) renderCart();
+        }
+
+        function getCartTotal() {
+            return cart.reduce((sum, item) => sum + ((Number(item.priceNum) || 0) * (Number(item.qty) || 1)), 0);
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cart-items-container');
+            const totalEl = document.getElementById('cart-total-price');
+            const total = getCartTotal();
+            if (totalEl) totalEl.textContent = formatSom(total);
+            if (!container) return;
+
+            if (!cart.length) {
+                container.innerHTML = `<p class="text-sm text-gray-500 text-center py-10">Savatcha hozircha bo'sh.</p>`;
+                return;
+            }
+
+            container.innerHTML = cart.map(item => `
+                <div class="flex items-center gap-3 bg-gray-50 p-3 rounded-xl border">
+                    <img src="${item.image || DEFAULT_IMG}" alt="${item.name}" class="w-16 h-16 rounded-lg object-cover">
+                    <div class="flex-1 min-w-0">
+                        <h4 class="text-sm font-bold text-gray-900 truncate">${item.name}</h4>
+                        <p class="text-xs text-gold-700 font-semibold">${item.priceStr || formatSom(item.priceNum)}</p>
+                        <div class="flex items-center gap-2 mt-2">
+                            <button type="button" onclick="changeCartQty('${item.id}', -1)" class="w-6 h-6 rounded bg-gray-200 text-xs font-bold">-</button>
+                            <span class="text-xs font-bold px-1">${item.qty || 1}</span>
+                            <button type="button" onclick="changeCartQty('${item.id}', 1)" class="w-6 h-6 rounded bg-gray-200 text-xs font-bold">+</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openCheckoutModal() {
+            if (!cart.length) {
+                alert("Savatcha bo'sh!");
+                return;
+            }
+            if (currentUser) {
+                document.getElementById('order-name').value = currentUser.name || '';
+                document.getElementById('order-phone').value = currentUser.phone || '';
+                document.getElementById('order-address').value = currentUser.address || '';
+            }
+            document.getElementById('checkout-total-price').textContent = formatSom(getCartTotal());
+            document.getElementById('checkout-modal').classList.remove('hidden');
+        }
+
+        function closeCheckoutModal() {
+            document.getElementById('checkout-modal')?.classList.add('hidden');
+        }
+
+        async function submitOrder(e) {
+            e.preventDefault();
+            const btn = document.getElementById('checkout-submit-btn');
+            const name = document.getElementById('order-name').value.trim();
+            const phone = document.getElementById('order-phone').value.trim();
+            const address = document.getElementById('order-address').value.trim();
+            const total = getCartTotal();
+
+            if (!name || !phone || !address || !cart.length) return;
+            btn.disabled = true;
+            btn.textContent = 'Yuborilmoqda...';
+
+            try {
+                const res = await fetch('/api/order', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, phone, address, total, cart })
+                });
+                const data = await res.json();
+                if (!data.success) throw new Error(data.error || 'Buyurtma yuborilmadi');
+
+                userOrders.unshift({
+                    orderCode: data.orderCode || ('VL-' + Date.now().toString().slice(-6)),
+                    totalStr: formatSom(total),
+                    date: new Date().toLocaleString('uz-UZ')
+                });
+                cart = [];
+                saveState();
+                renderCart();
+                closeCheckoutModal();
+                document.getElementById('cart-modal').classList.add('hidden');
+                alert(`Buyurtmangiz qabul qilindi! Kod: ${data.orderCode}`);
+            } catch (err) {
+                alert(err.message || 'Xatolik yuz berdi');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Buyurtmani tasdiqlash';
+            }
+        }
+
+        // Auth / Profile
+        function openAuthModal() {
+            renderAuthModal();
+            document.getElementById('auth-modal').classList.remove('hidden');
+        }
+
+        function closeAuthModal() {
+            document.getElementById('auth-modal').classList.add('hidden');
+        }
+
+        function switchAuthTab(tab) {
+            const isLogin = tab === 'login';
+            document.getElementById('login-form').classList.toggle('hidden', !isLogin);
+            document.getElementById('register-form').classList.toggle('hidden', isLogin);
+            document.getElementById('tab-login').className = isLogin
+                ? 'py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-white text-gray-900 shadow-sm'
+                : 'py-2 rounded-lg text-xs font-bold uppercase tracking-wider text-gray-500 hover:text-gray-900';
+            document.getElementById('tab-register').className = !isLogin
+                ? 'py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-white text-gray-900 shadow-sm'
+                : 'py-2 rounded-lg text-xs font-bold uppercase tracking-wider text-gray-500 hover:text-gray-900';
+        }
+
+        function handleUserRegister(e) {
+            e.preventDefault();
+            const name = document.getElementById('reg-name').value.trim();
+            const phone = document.getElementById('reg-phone').value.trim();
+            const address = document.getElementById('reg-address').value.trim();
+            const password = document.getElementById('reg-password').value;
+            const newUser = { name, phone, address, password };
+            users = users.filter(u => u.phone !== phone);
+            users.push(newUser);
+            currentUser = newUser;
+            saveState();
+            renderAuthModal();
+        }
+
+        function handleUserLogin(e) {
+            e.preventDefault();
+            const phone = document.getElementById('login-phone').value.trim();
+            const password = document.getElementById('login-password').value;
+            const found = users.find(u => u.phone === phone && u.password === password);
+            if (!found) {
+                alert("Telefon raqam yoki parol noto'g'ri!");
+                return;
+            }
+            currentUser = found;
+            saveState();
+            renderAuthModal();
+        }
+
+        function handleUserLogout() {
+            currentUser = null;
+            saveState();
+            renderAuthModal();
+        }
+
+        function renderAuthModal() {
+            const guestView = document.getElementById('auth-guest-view');
+            const profileView = document.getElementById('auth-profile-view');
+            if (!currentUser) {
+                guestView.classList.remove('hidden');
+                profileView.classList.add('hidden');
+                return;
+            }
+            guestView.classList.add('hidden');
+            profileView.classList.remove('hidden');
+            document.getElementById('profile-avatar').textContent = (currentUser.name || 'V').charAt(0).toUpperCase();
+            document.getElementById('profile-name').textContent = currentUser.name;
+            document.getElementById('profile-phone').textContent = currentUser.phone;
+            document.getElementById('profile-address').textContent = currentUser.address || '';
+            document.getElementById('profile-wishlist-count').textContent = `${wishlist.length} ta`;
+            document.getElementById('profile-orders-count').textContent = `${userOrders.length} ta`;
+            document.getElementById('profile-orders-list').innerHTML = userOrders.length
+                ? userOrders.map(o => `<div class="p-2.5 rounded-xl bg-gray-50 border flex justify-between"><span>#${o.orderCode}</span><span class="font-bold text-gold-700">${o.totalStr}</span></div>`).join('')
+                : `<p class="text-gray-400">Hozircha buyurtmalar yo'q.</p>`;
+        }
+
+        // Admin Panel
+        function openAdminLogin() {
+            document.getElementById('admin-pass-input').value = '';
+            document.getElementById('admin-login-modal').classList.remove('hidden');
+        }
+
+        function closeAdminLogin() {
+            document.getElementById('admin-login-modal').classList.add('hidden');
+        }
+
+        async function verifyAdminPass() {
+            const pass = document.getElementById('admin-pass-input').value.trim();
+            if (!pass) return;
+            try {
+                const res = await fetch('/api/admin/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ password: pass })
+                });
+                const data = await res.json();
+                if (!data.success) throw new Error(data.error || "Parol noto'g'ri!");
+                adminPassword = pass;
+                sessionStorage.setItem('volidam_admin_pass', pass);
+                closeAdminLogin();
+                openAdminDashboard();
+            } catch (err) {
+                document.getElementById('admin-login-box').classList.add('anim-shake');
+                setTimeout(() => document.getElementById('admin-login-box').classList.remove('anim-shake'), 400);
+                alert(err.message);
+            }
+        }
+
+        async function openAdminDashboard() {
+            document.getElementById('admin-dashboard-modal').classList.remove('hidden');
+            switchAdminTab('products');
+            renderAdminProducts();
+            await loadAdminOrders();
+        }
+
+        function closeAdminDashboard() {
+            document.getElementById('admin-dashboard-modal').classList.add('hidden');
+        }
+
+        function switchAdminTab(tab) {
+            const isProd = tab === 'products';
+            document.getElementById('admin-products-panel').classList.toggle('hidden', !isProd);
+            document.getElementById('admin-orders-panel').classList.toggle('hidden', isProd);
+        }
+
+        function renderAdminProducts() {
+            const list = document.getElementById('admin-products-list');
+            if (!list) return;
+            list.innerHTML = products.map(p => `
+                <div class="flex items-center justify-between p-2.5 rounded-xl bg-gray-50 border text-xs">
+                    <span class="font-semibold truncate pr-2">${p.name} — <span class="text-gold-700">${p.priceStr || formatSom(p.priceNum)}</span></span>
+                    <button type="button" onclick="deleteProductAdmin('${p.id}')" class="text-red-500 hover:text-red-700 font-bold">O'chirish</button>
+                </div>
+            `).join('');
+        }
+
+        async function addNewProduct(e) {
+            e.preventDefault();
+            const name = document.getElementById('new-p-name').value.trim();
+            const priceStr = document.getElementById('new-p-price').value.trim();
+            const imgVal = document.getElementById('new-p-img').value.trim();
+            const description = document.getElementById('new-p-desc').value.trim();
+
+            try {
+                const res = await fetch('/api/products', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'x-admin-password': adminPassword
+                    },
+                    body: JSON.stringify({
+                        name,
+                        priceStr,
+                        description,
+                        images: imgVal ? [imgVal] : [DEFAULT_IMG]
+                    })
+                });
+                const data = await res.json();
+                if (!data.success) throw new Error(data.error || 'Xato');
+                document.getElementById('add-product-form').reset();
+                await loadProducts();
+                renderAdminProducts();
+            } catch (err) {
+                alert(err.message);
+            }
+        }
+
+        async function deleteProductAdmin(id) {
+            try {
+                const res = await fetch(`/api/products/${id}`, {
+                    method: 'DELETE',
+                    headers: { 'x-admin-password': adminPassword }
+                });
+                const data = await res.json();
+                if (!data.success) throw new Error(data.error || 'Xato');
+                await loadProducts();
+                renderAdminProducts();
+            } catch (err) {
+                alert(err.message);
+            }
+        }
+
+        async function loadAdminOrders() {
+            const badge = document.getElementById('admin-orders-badge');
+            const listEl = document.getElementById('admin-orders-list');
+            try {
+                const res = await fetch('/api/orders', {
+                    headers: { 'x-admin-password': adminPassword }
+                });
+                const data = await res.json();
+                const orders = Array.isArray(data.orders) ? data.orders : [];
+                if (badge) badge.textContent = orders.length;
+                if (listEl) {
+                    listEl.innerHTML = orders.length
+                        ? orders.map(o => `<div class="p-3 rounded-xl bg-gray-50 border text-xs whitespace-pre-line">${o.message}</div>`).join('')
+                        : `<p class="text-xs text-gray-400 text-center py-6">Buyurtmalar yo'q.</p>`;
+                }
+            } catch (_) {}
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu')?.classList.toggle('hidden');
+        }
+
+        // Scroll progress & reveal
+        window.addEventListener('scroll', () => {
+            const winHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const pct = winHeight > 0 ? (window.scrollY / winHeight) * 100 : 0;
+            const bar = document.getElementById('scroll-progress');
+            if (bar) bar.style.width = `${pct}%`;
+
+            document.querySelectorAll('.reveal').forEach(el => {
+                if (el.getBoundingClientRect().top < window.innerHeight - 60) {
+                    el.classList.add('visible');
+                }
+            });
+        });
+
+        updateBadges();
+        loadProducts();
+    </script>
+</body>
+</html>
