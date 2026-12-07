@@ -644,7 +644,7 @@ async function connectDatabase() {
     }
 }
 
-async function startBotWithRetry(retries = 5, delayMs = 4000) {
+async function startBotWithRetry(retries = 6, delayMs = 10000) {
     if (!bot) return;
     for (let attempt = 1; attempt <= retries; attempt++) {
         try {
@@ -652,8 +652,10 @@ async function startBotWithRetry(retries = 5, delayMs = 4000) {
             console.log('🤖 Telegram bot ishga tushdi!');
             return;
         } catch (err) {
-            console.error(`Bot xatosi (${attempt}/${retries}):`, err?.message || err);
-            if (attempt < retries) await new Promise(r => setTimeout(r, delayMs));
+            const msg = err?.message || String(err);
+            console.error(`Bot xatosi (${attempt}/${retries}):`, msg);
+            const waitTime = msg.includes('409') ? delayMs : 4000;
+            if (attempt < retries) await new Promise(r => setTimeout(r, waitTime));
         }
     }
 }
