@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://volidam-by-soliya-2.onrender.com/sitemap.xml
