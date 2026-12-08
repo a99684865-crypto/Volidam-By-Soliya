@@ -17,8 +17,7 @@
     <meta property="og:url" content="https://volidam-by-soliya-2.onrender.com/">
     <meta property="og:image" content="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1200&q=80">
 
-    <!-- Google Search Console bergan meta tegni shu qator o'rniga qo'ying -->
-    <meta name="google-site-verification" content="dNMQUBWmvsJQ25R_mcW3n4nforXJ0NZVm1SbPFfsCgI" /> 
+    <meta name="google-site-verification" content="dNMQUBWmvsJQ25R_mcW3n4nforXJ0NZVm1SbPFfsCgI" />
 
     <script type="application/ld+json">
     {
@@ -35,7 +34,7 @@
         "addressCountry": "UZ"
       },
       "sameAs": [
-        "https://t.me/azibek017"
+        "https://t.me/volidambysoliya"
       ]
     }
     </script>
@@ -218,13 +217,13 @@
                 </div>
                 <div>
                     <span class="text-gold-600 font-semibold text-xs tracking-[0.25em] uppercase">Biz Haqimizda</span>
-                    <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2 mb-6 text-gray-900">VOLIDAM by Soliya (Volidam)</h2>
-                    <p class="text-gray-600 text-sm sm:text-base leading-relaxed mb-4">
+                    <h2 id="about-title" class="font-serif text-3xl sm:text-4xl font-bold mt-2 mb-6 text-gray-900">VOLIDAM by Soliya (Volidam)</h2>
+                    <p id="about-desc" class="text-gray-600 text-sm sm:text-base leading-relaxed mb-4">
                         Volidam brendimiz har bir ayolning o'ziga xos go'zalligi va nafosatini ta'kidlash uchun yaratilgan. Yuqori sifatli materiallar, mukammal bichim va zamonaviy dizayn uyg'unligi — bizning asosiy ustunligimizdir.
                     </p>
                     <p class="text-gray-700 text-sm font-medium mb-6 flex items-center gap-2">
                         <i class="fa-solid fa-location-dot text-gold-600"></i>
-                        <span>Manzil: Toshkent shahri, Tinchlik, Jahon School to'g'risida</span>
+                        <span id="about-address">Manzil: Toshkent shahri, Tinchlik, Jahon School to'g'risida</span>
                     </p>
                     <div class="grid grid-cols-3 gap-6 pt-4 border-t border-gray-100">
                         <div class="hover:-translate-y-1 transition duration-300">
@@ -251,9 +250,9 @@
             <h2 class="font-serif text-3xl font-bold mt-2 mb-4">Volidam bilan bog'lanish</h2>
             <p class="text-gray-400 text-sm max-w-xl mx-auto mb-8">Saytdan o'zingizga yoqqan libosni tanlab buyurtma bering yoki menejerimizga yozing.</p>
             <div class="flex flex-wrap justify-center gap-4">
-                <a href="https://t.me/azibek017" target="_blank" rel="noopener" class="btn-shimmer bg-gold-500 hover:bg-gold-600 text-gray-950 font-semibold px-7 py-3.5 rounded-xl transition flex items-center space-x-2 text-sm shadow-lg active:scale-95">
+                <a href="https://t.me/volidambysoliya" target="_blank" rel="noopener" class="btn-shimmer bg-gold-500 hover:bg-gold-600 text-gray-950 font-semibold px-7 py-3.5 rounded-xl transition flex items-center space-x-2 text-sm shadow-lg active:scale-95">
                     <i class="fa-brands fa-telegram text-lg"></i>
-                    <span>Menejer: @azibek017</span>
+                    <span>Menejer: @volidambysoliya</span>
                 </a>
             </div>
         </div>
@@ -362,10 +361,13 @@
                 <h3 class="font-serif text-xl font-bold text-gray-900">🛠 Saytni Boshqarish</h3>
                 <button onclick="closeAdminDashboard()" class="text-gray-400 hover:text-gray-600 text-xl"><i class="fa-solid fa-xmark"></i></button>
             </div>
-            <div class="grid grid-cols-2 gap-2 bg-gray-100 p-1 rounded-xl mb-5">
-                <button type="button" id="admin-tab-products" onclick="switchAdminTab('products')" class="py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-white text-gray-900 shadow-sm">Mahsulotlar</button>
-                <button type="button" id="admin-tab-orders" onclick="switchAdminTab('orders')" class="py-2 rounded-lg text-xs font-bold uppercase tracking-wider text-gray-500 hover:text-gray-900">Buyurtmalar (<span id="admin-orders-badge">0</span>)</button>
+            <div class="grid grid-cols-3 gap-2 bg-gray-100 p-1 rounded-xl mb-5">
+                <button type="button" id="admin-tab-products" onclick="switchAdminTab('products')" class="py-2 rounded-lg text-[11px] sm:text-xs font-bold uppercase tracking-wider bg-white text-gray-900 shadow-sm">Mahsulotlar</button>
+                <button type="button" id="admin-tab-about" onclick="switchAdminTab('about')" class="py-2 rounded-lg text-[11px] sm:text-xs font-bold uppercase tracking-wider text-gray-500 hover:text-gray-900">Biz haqimizda</button>
+                <button type="button" id="admin-tab-orders" onclick="switchAdminTab('orders')" class="py-2 rounded-lg text-[11px] sm:text-xs font-bold uppercase tracking-wider text-gray-500 hover:text-gray-900">Buyurtmalar (<span id="admin-orders-badge">0</span>)</button>
             </div>
+
+            <!-- MAHSULOTLAR PANEL -->
             <div id="admin-products-panel">
                 <div class="bg-gold-50/60 p-4 rounded-xl border border-gold-100 mb-6">
                     <h4 class="font-bold text-sm text-gray-900 mb-3">➕ Yangi kiyim qo'shish</h4>
@@ -374,7 +376,17 @@
                             <input type="text" id="new-p-name" placeholder="Kiyim nomi" required class="px-3 py-2 rounded-lg border text-sm focus:outline-none focus:border-gold-500">
                             <input type="text" id="new-p-price" placeholder="Narxi (Masalan: 450.000 so'm)" required class="px-3 py-2 rounded-lg border text-sm focus:outline-none focus:border-gold-500">
                         </div>
-                        <div><input type="text" id="new-p-img" placeholder="Rasm URL (bo'sh qoldirilsa avtomatik chiroyli rasm qo'yiladi)" class="w-full px-3 py-2 rounded-lg border text-sm focus:outline-none focus:border-gold-500"></div>
+                        <div class="space-y-2">
+                            <input type="text" id="new-p-img" placeholder="Rasm URL (yoki pastdan telefondan tanlang)" class="w-full px-3 py-2 rounded-lg border text-sm focus:outline-none focus:border-gold-500">
+                            <div class="flex items-center gap-3">
+                                <label class="cursor-pointer inline-flex items-center gap-2 bg-white hover:bg-gray-50 border border-gold-300 text-gray-800 text-xs font-semibold px-3.5 py-2 rounded-lg shadow-sm transition">
+                                    <i class="fa-solid fa-image text-gold-600"></i>
+                                    <span>Telefondan rasm tanlash</span>
+                                    <input type="file" id="new-p-file" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'new-p-img', 'new-p-preview')">
+                                </label>
+                                <img id="new-p-preview" src="" alt="" class="hidden w-10 h-10 rounded-lg object-cover border border-gold-300">
+                            </div>
+                        </div>
                         <div><textarea id="new-p-desc" placeholder="Tavsif..." rows="2" required class="w-full px-3 py-2 rounded-lg border text-sm focus:outline-none focus:border-gold-500 resize-none"></textarea></div>
                         <button type="submit" class="btn-shimmer w-full bg-gold-500 hover:bg-gold-600 text-gray-950 font-bold py-2.5 rounded-lg text-xs uppercase">Qo'shish</button>
                     </form>
@@ -384,6 +396,54 @@
                     <div id="admin-products-list" class="space-y-2 max-h-60 overflow-y-auto pr-2 custom-scrollbar"></div>
                 </div>
             </div>
+
+            <!-- BIZ HAQIMIZDA PANEL -->
+            <div id="admin-about-panel" class="hidden">
+                <form id="about-settings-form" onsubmit="saveAboutSettings(event)" class="space-y-4 bg-gold-50/50 p-4 rounded-xl border border-gold-100">
+                    <h4 class="font-bold text-sm text-gray-900">✏️ «Biz haqimizda» bo'limini tahrirlash</h4>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Sarlavha</label>
+                        <input type="text" id="edit-about-title" required class="w-full px-3 py-2 rounded-lg border text-sm focus:outline-none focus:border-gold-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Tavsif matni</label>
+                        <textarea id="edit-about-desc" rows="3" required class="w-full px-3 py-2 rounded-lg border text-sm focus:outline-none focus:border-gold-500 resize-none"></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Manzil</label>
+                        <input type="text" id="edit-about-address" required class="w-full px-3 py-2 rounded-lg border text-sm focus:outline-none focus:border-gold-500">
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="space-y-2">
+                            <label class="block text-xs font-semibold text-gray-700">1-rasm (chap tomon)</label>
+                            <input type="text" id="edit-about-img1" placeholder="Rasm URL" class="w-full px-3 py-2 rounded-lg border text-xs focus:outline-none focus:border-gold-500">
+                            <div class="flex items-center gap-2">
+                                <label class="cursor-pointer inline-flex items-center gap-1.5 bg-white hover:bg-gray-50 border border-gold-300 text-gray-800 text-xs font-semibold px-3 py-1.5 rounded-lg">
+                                    <i class="fa-solid fa-camera text-gold-600"></i>
+                                    <span>Telefondan</span>
+                                    <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'edit-about-img1', 'preview-about-1')">
+                                </label>
+                                <img id="preview-about-1" src="" alt="" class="w-10 h-10 rounded-lg object-cover border">
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="block text-xs font-semibold text-gray-700">2-rasm (o'ng tomon)</label>
+                            <input type="text" id="edit-about-img2" placeholder="Rasm URL" class="w-full px-3 py-2 rounded-lg border text-xs focus:outline-none focus:border-gold-500">
+                            <div class="flex items-center gap-2">
+                                <label class="cursor-pointer inline-flex items-center gap-1.5 bg-white hover:bg-gray-50 border border-gold-300 text-gray-800 text-xs font-semibold px-3 py-1.5 rounded-lg">
+                                    <i class="fa-solid fa-camera text-gold-600"></i>
+                                    <span>Telefondan</span>
+                                    <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'edit-about-img2', 'preview-about-2')">
+                                </label>
+                                <img id="preview-about-2" src="" alt="" class="w-10 h-10 rounded-lg object-cover border">
+                            </div>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-shimmer w-full bg-gold-500 hover:bg-gold-600 text-gray-950 font-bold py-2.5 rounded-lg text-xs uppercase">O'zgarishlarni saqlash</button>
+                </form>
+            </div>
+
+            <!-- BUYURTMALAR PANEL -->
             <div id="admin-orders-panel" class="hidden">
                 <div id="admin-orders-list" class="space-y-3 max-h-80 overflow-y-auto pr-1 custom-scrollbar"></div>
             </div>
@@ -449,6 +509,15 @@
             'https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=800&q=80'
         ];
 
+        const DEFAULT_ABOUT = {
+            title: 'VOLIDAM by Soliya (Volidam)',
+            desc: "Volidam brendimiz har bir ayolning o'ziga xos go'zalligi va nafosatini ta'kidlash uchun yaratilgan. Yuqori sifatli materiallar, mukammal bichim va zamonaviy dizayn uyg'unligi — bizning asosiy ustunligimizdir.",
+            address: "Manzil: Toshkent shahri, Tinchlik, Jahon School to'g'risida",
+            img1: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80',
+            img2: 'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&q=80'
+        };
+
+        let aboutData = JSON.parse(localStorage.getItem('volidam_about') || 'null') || { ...DEFAULT_ABOUT };
         let products = [];
         let cart = JSON.parse(localStorage.getItem('volidam_cart') || '[]');
         let wishlist = JSON.parse(localStorage.getItem('volidam_wishlist') || '[]');
@@ -473,6 +542,97 @@
             if (typeof val === 'number') return Math.round(val);
             const digits = String(val || '').replace(/[^\d]/g, '');
             return Number(digits) || 0;
+        }
+
+        // Telefondan yuklangan rasmni siqib Base64 ga aylantirish
+        function handleImageUpload(event, targetInputId, previewImgId) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const img = new Image();
+                img.onload = function () {
+                    const maxW = 900;
+                    const scale = img.width > maxW ? maxW / img.width : 1;
+                    const canvas = document.createElement('canvas');
+                    canvas.width = Math.round(img.width * scale);
+                    canvas.height = Math.round(img.height * scale);
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                    const compressed = canvas.toDataURL('image/jpeg', 0.78);
+                    const input = document.getElementById(targetInputId);
+                    if (input) input.value = compressed;
+                    const prev = document.getElementById(previewImgId);
+                    if (prev) {
+                        prev.src = compressed;
+                        prev.classList.remove('hidden');
+                    }
+                    showToast('Rasm yuklandi!');
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function applyAboutSettings() {
+            const titleEl = document.getElementById('about-title');
+            const descEl = document.getElementById('about-desc');
+            const addrEl = document.getElementById('about-address');
+            const img1El = document.getElementById('about-img-1');
+            const img2El = document.getElementById('about-img-2');
+            if (titleEl) titleEl.textContent = aboutData.title || DEFAULT_ABOUT.title;
+            if (descEl) descEl.textContent = aboutData.desc || DEFAULT_ABOUT.desc;
+            if (addrEl) addrEl.textContent = aboutData.address || DEFAULT_ABOUT.address;
+            if (img1El) img1El.src = aboutData.img1 || DEFAULT_ABOUT.img1;
+            if (img2El) img2El.src = aboutData.img2 || DEFAULT_ABOUT.img2;
+        }
+
+        function populateAboutForm() {
+            document.getElementById('edit-about-title').value = aboutData.title || DEFAULT_ABOUT.title;
+            document.getElementById('edit-about-desc').value = aboutData.desc || DEFAULT_ABOUT.desc;
+            document.getElementById('edit-about-address').value = aboutData.address || DEFAULT_ABOUT.address;
+            document.getElementById('edit-about-img1').value = aboutData.img1 || DEFAULT_ABOUT.img1;
+            document.getElementById('edit-about-img2').value = aboutData.img2 || DEFAULT_ABOUT.img2;
+            document.getElementById('preview-about-1').src = aboutData.img1 || DEFAULT_ABOUT.img1;
+            document.getElementById('preview-about-2').src = aboutData.img2 || DEFAULT_ABOUT.img2;
+        }
+
+        async function loadAboutSettings() {
+            try {
+                const res = await fetch('/api/settings');
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data.success && data.about) {
+                        aboutData = { ...DEFAULT_ABOUT, ...data.about };
+                        localStorage.setItem('volidam_about', JSON.stringify(aboutData));
+                    }
+                }
+            } catch (e) {}
+            applyAboutSettings();
+        }
+
+        async function saveAboutSettings(e) {
+            e.preventDefault();
+            aboutData = {
+                title: document.getElementById('edit-about-title').value.trim(),
+                desc: document.getElementById('edit-about-desc').value.trim(),
+                address: document.getElementById('edit-about-address').value.trim(),
+                img1: document.getElementById('edit-about-img1').value.trim() || DEFAULT_ABOUT.img1,
+                img2: document.getElementById('edit-about-img2').value.trim() || DEFAULT_ABOUT.img2
+            };
+            localStorage.setItem('volidam_about', JSON.stringify(aboutData));
+            applyAboutSettings();
+            try {
+                await fetch('/api/settings', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'x-admin-password': adminPass
+                    },
+                    body: JSON.stringify({ about: aboutData })
+                });
+            } catch (err) {}
+            showToast("«Biz haqimizda» bo'limi saqlandi!");
         }
 
         function getProductImage(p, index = 0) {
@@ -856,18 +1016,26 @@
         function openAdminDashboard() {
             document.getElementById('admin-dashboard-modal').classList.remove('hidden');
             renderAdminProducts();
+            populateAboutForm();
             loadAdminOrders();
         }
         function closeAdminDashboard() {
             document.getElementById('admin-dashboard-modal').classList.add('hidden');
         }
         function switchAdminTab(tab) {
-            const isProd = tab === 'products';
-            document.getElementById('admin-products-panel').classList.toggle('hidden', !isProd);
-            document.getElementById('admin-orders-panel').classList.toggle('hidden', isProd);
-            document.getElementById('admin-tab-products').className = `py-2 rounded-lg text-xs font-bold uppercase tracking-wider ${isProd ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-500'}`;
-            document.getElementById('admin-tab-orders').className = `py-2 rounded-lg text-xs font-bold uppercase tracking-wider ${!isProd ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-500'}`;
-            if (!isProd) loadAdminOrders();
+            document.getElementById('admin-products-panel').classList.toggle('hidden', tab !== 'products');
+            document.getElementById('admin-about-panel').classList.toggle('hidden', tab !== 'about');
+            document.getElementById('admin-orders-panel').classList.toggle('hidden', tab !== 'orders');
+
+            const activeCls = 'py-2 rounded-lg text-[11px] sm:text-xs font-bold uppercase tracking-wider bg-white text-gray-900 shadow-sm';
+            const idleCls = 'py-2 rounded-lg text-[11px] sm:text-xs font-bold uppercase tracking-wider text-gray-500 hover:text-gray-900';
+
+            document.getElementById('admin-tab-products').className = tab === 'products' ? activeCls : idleCls;
+            document.getElementById('admin-tab-about').className = tab === 'about' ? activeCls : idleCls;
+            document.getElementById('admin-tab-orders').className = tab === 'orders' ? activeCls : idleCls;
+
+            if (tab === 'about') populateAboutForm();
+            if (tab === 'orders') loadAdminOrders();
         }
         function renderAdminProducts() {
             const list = document.getElementById('admin-products-list');
@@ -876,7 +1044,7 @@
                 list.innerHTML = `<div class="text-xs text-gray-400">Mahsulotlar yo'q</div>`;
                 return;
             }
-            list.innerHTML = products.map((p, idx) => {
+            list.innerHTML = products.map((p) => {
                 const id = String(p.id || p._id);
                 return `
                 <div class="flex items-center justify-between gap-2 bg-gray-50 px-3.5 py-2.5 rounded-xl border text-xs">
@@ -909,6 +1077,8 @@
                 const data = await res.json();
                 if (data.success) {
                     document.getElementById('add-product-form').reset();
+                    const prev = document.getElementById('new-p-preview');
+                    if (prev) prev.classList.add('hidden');
                     showToast("Mahsulot qo'shildi!");
                     await loadProducts();
                 } else {
@@ -974,6 +1144,7 @@
         });
 
         updateBadges();
+        loadAboutSettings();
         loadProducts();
     </script>
 </body>
